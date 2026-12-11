@@ -1,0 +1,118 @@
+,code_cs,code_us,area,name_cs,name_us,geoclimate_layer,building_type,building_use,impervious_type,water_type,vegetation_height_class,vegetation_type
+0,CS1.1.1.1,US1.1,0.08603533543923805,Zones bâties,Agriculture,building,agricultural,agricultural,,,,
+1,CS1.1.1.1,US1.3,0.0006932775680867926,Zones bâties,Activités d'extraction,building,wellsite,wellsite,,,,
+2,CS1.1.1.1,US1.4,4.033615697176999e-05,Zones bâties,Pêche et Aquaculture,building,agricultural,agricultural,,,,
+3,CS1.1.1.1,US2,0.04714774050480493,Zones bâties,Production secondaire,building,industrial,industrial,,,,
+4,CS1.1.1.1,US235,0.04018052094865668,Zones bâties,"Production secondaire, tertiaire et usage résidentiel",building,industrial,industrial,,,,
+5,CS1.1.1.1,US3,0.2025884090491602,Zones bâties,Production tertiaire,building,commercial,commercial,,,,
+6,CS1.1.1.1,US4.1.1,0.0005283728202235078,Zones bâties,Réseaux routiers,building,transport,transport,,,,
+7,CS1.1.1.1,US4.1.2,0.0010056402685701662,Zones bâties,Réseaux ferrés,building,transport,transport,,,,
+8,CS1.1.1.1,US4.1.3,0.0014687859199666723,Zones bâties,Réseaux aériens,building,airport_terminal,airport_terminal,,,,
+9,CS1.1.1.1,US4.1.4,0.00025835628193846975,Zones bâties,Réseaux de transport fluvial et maritime,building,transportation,transportation,,,,
+10,CS1.1.1.1,US4.1.5,6.063202876982594e-06,Zones bâties,Autres réseaux de transport,building,transportation,transportation,,,,
+11,CS1.1.1.1,US4.2,0.0015311808154556533,Zones bâties,Services logistiques et de stockage ,building,warehouse,warehouse,,,,
+12,CS1.1.1.1,US4.3,0.002468314377820062,Zones bâties,Réseaux d'utilité publique,building,industrial,industrial,,,,
+13,CS1.1.1.1,US5,0.8937722530299145,Zones bâties,Usage résidentiel,building,residential,residential,,,,
+14,CS1.1.1.1,US6.1,0.0029898280174255384,Zones bâties,Zones en transition,building,ruins,ruins,,,,
+15,CS1.1.1.1,US6.2,0.0008920608938428645,Zones bâties,Zones abandonnées,building,ruins,ruins,,,,
+16,CS1.1.1.2,US1.1,0.005833276385763522,Zones non bâties,Agriculture,impervious,,,building,,,
+17,CS1.1.1.2,US1.2,7.771309735545346e-05,Zones non bâties,Sylviculture,impervious,,,building,,,
+18,CS1.1.1.2,US1.3,0.0006887741600399138,Zones non bâties,Activités d'extraction,impervious,,,industrial,,,
+19,CS1.1.1.2,US1.4,0.00022866483683800322,Zones non bâties,Pêche et Aquaculture,impervious,,,building,,,
+20,CS1.1.1.2,US2,0.058024571206895366,Zones non bâties,Production secondaire,impervious,,,industrial,,,
+21,CS1.1.1.2,US235,0.014114713637361855,Zones non bâties,"Production secondaire, tertiaire et usage résidentiel",impervious,,,industrial,,,
+22,CS1.1.1.2,US3,0.21237103773938665,Zones non bâties,Production tertiaire,impervious,,,commercial,,,
+23,CS1.1.1.2,US4.1.1,1.3459479731357997,Zones non bâties,Réseaux routiers,impervious,,,transport,,,
+24,CS1.1.1.2,US4.1.2,0.003217686597283292,Zones non bâties,Réseaux ferrés,impervious,,,transport,,,
+25,CS1.1.1.2,US4.1.3,0.018671513038210668,Zones non bâties,Réseaux aériens,impervious,,,transport,,,
+26,CS1.1.1.2,US4.1.4,0.0021036322484119475,Zones non bâties,Réseaux de transport fluvial et maritime,impervious,,,transport,,,
+27,CS1.1.1.2,US4.2,0.002089099030188391,Zones non bâties,Services logistiques et de stockage ,impervious,,,commercial,,,
+28,CS1.1.1.2,US4.3,0.011030052649837642,Zones non bâties,Réseaux d'utilité publique,impervious,,,building,,,
+29,CS1.1.1.2,US5,0.1334462187159748,Zones non bâties,Usage résidentiel,impervious,,,building,,,
+30,CS1.1.1.2,US6.1,0.0003378703044715957,Zones non bâties,Zones en transition,impervious,,,building,,,
+31,CS1.1.1.2,US6.2,0.00025918355357666017,Zones non bâties,Zones abandonnées,impervious,,,building,,,
+32,CS1.1.2.1,US1.1,0.06727481577811305,Zones à matériaux minéraux,Agriculture,,,,,,,
+33,CS1.1.2.1,US1.2,0.00010355504235921452,Zones à matériaux minéraux,Sylviculture,,,,,,,
+34,CS1.1.2.1,US1.3,0.06755939287116089,Zones à matériaux minéraux,Activités d'extraction,,,,,,,
+35,CS1.1.2.1,US1.4,2.5625496903139728e-05,Zones à matériaux minéraux,Pêche et Aquaculture,,,,,,,
+36,CS1.1.2.1,US2,0.02965669363488716,Zones à matériaux minéraux,Production secondaire,,,,,,,
+37,CS1.1.2.1,US235,0.005473951143842614,Zones à matériaux minéraux,"Production secondaire, tertiaire et usage résidentiel",,,,,,,
+38,CS1.1.2.1,US3,0.08225646394539507,Zones à matériaux minéraux,Production tertiaire,,,,,,,
+39,CS1.1.2.1,US4.1.1,0.010889131876541077,Zones à matériaux minéraux,Réseaux routiers,,,,,,,
+40,CS1.1.2.1,US4.1.2,0.0667139616811492,Zones à matériaux minéraux,Réseaux ferrés,,,,,,,
+41,CS1.1.2.1,US4.1.3,0.002308523500925891,Zones à matériaux minéraux,Réseaux aériens,,,,,,,
+42,CS1.1.2.1,US4.1.4,0.0009163385894416106,Zones à matériaux minéraux,Réseaux de transport fluvial et maritime,,,,,,,
+43,CS1.1.2.1,US4.1.5,0.00011467588010874167,Zones à matériaux minéraux,Autres réseaux de transport,,,,,,,
+44,CS1.1.2.1,US4.2,0.00033026644698297636,Zones à matériaux minéraux,Services logistiques et de stockage ,,,,,,,
+45,CS1.1.2.1,US4.3,0.004130980204747076,Zones à matériaux minéraux,Réseaux d'utilité publique,,,,,,,
+46,CS1.1.2.1,US5,0.0299518588713895,Zones à matériaux minéraux,Usage résidentiel,,,,,,,
+47,CS1.1.2.1,US6.1,0.02453226135182599,Zones à matériaux minéraux,Zones en transition,,,,,,,
+48,CS1.1.2.1,US6.2,0.00036871975146892815,Zones à matériaux minéraux,Zones abandonnées,,,,,,,
+49,CS1.1.2.1,US6.3,0.00030612684419392585,Zones à matériaux minéraux,Sans usage,,,,,,,
+50,CS1.1.2.2,US3,0.0004644169649722154,Zones à autres matériaux composites,Production tertiaire,,,,,,,
+51,CS1.1.2.2,US4.3,0.00011399515653551302,Zones à autres matériaux composites,Réseaux d'utilité publique,,,,,,,
+52,CS1.2.1,US6.3,6.843398547675619,Sols nus,Sans usage,,,,,,,
+53,CS1.2.2,US1.1,8.581853466626779e-05,Surfaces d'eau,Agriculture,water,,,,water,,
+54,CS1.2.2,US1.3,0.02193717754963756,Surfaces d'eau,Activités d'extraction,water,,,,water,,
+55,CS1.2.2,US1.4,0.00012915177681828714,Surfaces d'eau,Pêche et Aquaculture,water,,,,water,,
+56,CS1.2.2,US2,0.003507140245341449,Surfaces d'eau,Production secondaire,water,,,,water,,
+57,CS1.2.2,US235,4.2369496530238716e-06,Surfaces d'eau,"Production secondaire, tertiaire et usage résidentiel",water,,,,water,,
+58,CS1.2.2,US3,0.015616362728873394,Surfaces d'eau,Production tertiaire,water,,,,water,,
+59,CS1.2.2,US4.1.1,1.7097748453349915e-05,Surfaces d'eau,Réseaux routiers,water,,,,water,,
+60,CS1.2.2,US4.1.4,0.032959139786512145,Surfaces d'eau,Réseaux de transport fluvial et maritime,water,,,,water,,
+61,CS1.2.2,US4.3,0.0009577778596212256,Surfaces d'eau,Réseaux d'utilité publique,water,,,,water,,
+62,CS1.2.2,US5,0.0007668507800861223,Surfaces d'eau,Usage résidentiel,water,,,,water,,
+63,CS1.2.2,US6.3,2.1273012286428914,Surfaces d'eau,Sans usage,water,,,,water,,
+64,CS1.2.3,US6.3,0.24598732612214672,Névés et glaciers,Sans usage,,,,,,,
+65,CS2.1.1.1,US1.1,0.09223781965240666,Peuplements de feuillus,Agriculture,vegetation,,,,,high,forest
+66,CS2.1.1.1,US1.2,24.39530964134446,Peuplements de feuillus,Sylviculture,vegetation,,,,,high,forest
+67,CS2.1.1.1,US1.3,0.0008249869558781608,Peuplements de feuillus,Activités d'extraction,vegetation,,,,,high,wood
+68,CS2.1.1.1,US2,0.011901992271349046,Peuplements de feuillus,Production secondaire,vegetation,,,,,high,wood
+69,CS2.1.1.1,US235,0.017694069467288413,Peuplements de feuillus,"Production secondaire, tertiaire et usage résidentiel",vegetation,,,,,high,wood
+70,CS2.1.1.1,US3,0.11384171369144425,Peuplements de feuillus,Production tertiaire,vegetation,,,,,high,wood
+71,CS2.1.1.1,US4.1.1,0.020916820983401245,Peuplements de feuillus,Réseaux routiers,vegetation,,,,,high,wood
+72,CS2.1.1.1,US5,0.39428578439853945,Peuplements de feuillus,Usage résidentiel,vegetation,,,,,high,wood
+73,CS2.1.1.1,US6.3,0.3750420442751502,Peuplements de feuillus,Sans usage,vegetation,,,,,high,wood
+74,CS2.1.1.2,US1.2,9.285870279079218,Peuplements de conifères,Sylviculture,vegetation,,,,,high,wood
+75,CS2.1.1.2,US2,0.0005239589679955837,Peuplements de conifères,Production secondaire,vegetation,,,,,high,wood
+76,CS2.1.1.2,US235,0.004504027348068268,Peuplements de conifères,"Production secondaire, tertiaire et usage résidentiel",vegetation,,,,,high,wood
+77,CS2.1.1.2,US3,0.027951026219141674,Peuplements de conifères,Production tertiaire,vegetation,,,,,high,wood
+78,CS2.1.1.2,US4.1.1,0.0009340541171349128,Peuplements de conifères,Réseaux routiers,vegetation,,,,,high,wood
+79,CS2.1.1.2,US5,0.04044295978679637,Peuplements de conifères,Usage résidentiel,vegetation,,,,,high,wood
+80,CS2.1.1.2,US6.3,0.05820559018738391,Peuplements de conifères,Sans usage,vegetation,,,,,high,wood
+81,CS2.1.1.3,US1.2,5.628128332924961,Peuplements mixtes,Sylviculture,vegetation,,,,,high,forest
+82,CS2.1.1.3,US1.3,0.0002794380650422963,Peuplements mixtes,Activités d'extraction,vegetation,,,,,high,wood
+83,CS2.1.1.3,US2,0.0005693912895212803,Peuplements mixtes,Production secondaire,vegetation,,,,,high,wood
+84,CS2.1.1.3,US235,0.009167516455992645,Peuplements mixtes,"Production secondaire, tertiaire et usage résidentiel",vegetation,,,,,high,wood
+85,CS2.1.1.3,US3,0.03227871243318205,Peuplements mixtes,Production tertiaire,vegetation,,,,,high,wood
+86,CS2.1.1.3,US4.1.1,0.0010660428188658322,Peuplements mixtes,Réseaux routiers,vegetation,,,,,high,wood
+87,CS2.1.1.3,US5,0.12707455031086343,Peuplements mixtes,Usage résidentiel,vegetation,,,,,high,wood
+88,CS2.1.1.3,US6.3,0.06447699353597401,Peuplements mixtes,Sans usage,vegetation,,,,,high,wood
+89,CS2.1.2,US1.1,0.23397569784027544,Formations arbustives et sous-arbrisseaux,Agriculture,vegetation,,,,,low,orchard
+90,CS2.1.2,US1.2,1.708138023980314,Formations arbustives et sous-arbrisseaux,Sylviculture,vegetation,,,,,low,orchard
+91,CS2.1.2,US1.3,0.0013708815949434636,Formations arbustives et sous-arbrisseaux,Activités d'extraction,vegetation,,,,,low,scrub
+92,CS2.1.2,US2,0.0003338000166395456,Formations arbustives et sous-arbrisseaux,Production secondaire,vegetation,,,,,low,scrub
+93,CS2.1.2,US235,0.005940554040017608,Formations arbustives et sous-arbrisseaux,"Production secondaire, tertiaire et usage résidentiel",vegetation,,,,,low,scrub
+94,CS2.1.2,US3,0.009473566556583863,Formations arbustives et sous-arbrisseaux,Production tertiaire,vegetation,,,,,low,scrub
+95,CS2.1.2,US4.1.1,0.0043405132896823205,Formations arbustives et sous-arbrisseaux,Réseaux routiers,vegetation,,,,,low,scrub
+96,CS2.1.2,US4.1.2,0.005006690461362481,Formations arbustives et sous-arbrisseaux,Réseaux ferrés,vegetation,,,,,low,scrub
+97,CS2.1.2,US4.3,0.13856557913622514,Formations arbustives et sous-arbrisseaux,Réseaux d'utilité publique,vegetation,,,,,low,scrub
+98,CS2.1.2,US5,0.03617939146908844,Formations arbustives et sous-arbrisseaux,Usage résidentiel,vegetation,,,,,low,scrub
+99,CS2.1.2,US6.1,1.2005549410215542e-05,Formations arbustives et sous-arbrisseaux,Zones en transition,vegetation,,,,,low,scrub
+100,CS2.1.2,US6.3,1.3606336064459676,Formations arbustives et sous-arbrisseaux,Sans usage,vegetation,,,,,low,scrub
+101,CS2.1.3,US1.1,0.6443675920486528,Autres formations ligneuses,Agriculture,vegetation,,,,,low,vineyard
+102,CS2.1.3,US5,1.3788974603787586e-05,Autres formations ligneuses,Usage résidentiel,vegetation,,,,,low,vineyard
+103,CS2.2.1,US1.1,35.467460508670285,Formations herbacées,Agriculture,vegetation,,,,,low,grassland
+104,CS2.2.1,US1.3,0.01040739180919003,Formations herbacées,Activités d'extraction,vegetation,,,,,low,grassland
+105,CS2.2.1,US1.4,0.00016268402566975182,Formations herbacées,Pêche et Aquaculture,vegetation,,,,,low,grassland
+106,CS2.2.1,US2,0.049112173798004984,Formations herbacées,Production secondaire,vegetation,,,,,low,grassland
+107,CS2.2.1,US235,0.06360707291446006,Formations herbacées,"Production secondaire, tertiaire et usage résidentiel",vegetation,,,,,low,grassland
+108,CS2.2.1,US3,0.4141157494662955,Formations herbacées,Production tertiaire,vegetation,,,,,low,grassland
+109,CS2.2.1,US4.1.1,0.09125537927999532,Formations herbacées,Réseaux routiers,vegetation,,,,,low,grassland
+110,CS2.2.1,US4.1.2,0.02364637537027133,Formations herbacées,Réseaux ferrés,vegetation,,,,,low,grassland
+111,CS2.2.1,US4.1.3,0.03964251507861245,Formations herbacées,Réseaux aériens,vegetation,,,,,low,grassland
+112,CS2.2.1,US4.2,0.0012622243566819294,Formations herbacées,Services logistiques et de stockage ,vegetation,,,,,low,grassland
+113,CS2.2.1,US4.3,0.03704330557236229,Formations herbacées,Réseaux d'utilité publique,vegetation,,,,,low,grassland
+114,CS2.2.1,US5,1.933858712525844,Formations herbacées,Usage résidentiel,vegetation,,,,,low,grassland
+115,CS2.2.1,US6.1,0.002653644977814962,Formations herbacées,Zones en transition,vegetation,,,,,low,grassland
+116,CS2.2.1,US6.3,4.237684757105071,Formations herbacées,Sans usage,vegetation,,,,,low,grassland
