@@ -16,24 +16,6 @@ gui_flag = False
 app = QgsApplication([], gui_flag)
 app.initQgis()
 
-import processing
-
-from processing.core.Processing import Processing
-Processing.initialize()
-
-# Add the QGIS plugin directory to the Python paths
-HOME_PLUGIN_PATH = get_home_plugin_path(
-    qgis_version = int(Qgis.QGIS_VERSION.split('.')[0]),
-    profile_name=None)
-sys.path.append(HOME_PLUGIN_PATH)
-
-# Add the 'PointCloudFR' plugin to the processing
-from point_cloud_fr.lidar_provider import LidarProcessingProvider
-lidar_provider = LidarProcessingProvider()
-QgsApplication.processingRegistry().addProvider(lidar_provider)
-
-
-
 
 
 def download_lidar(study_area_path, destination, download_points = True, 
@@ -57,13 +39,31 @@ def download_lidar(study_area_path, destination, download_points = True,
             download_mns: boolean, default True
                 Whether the LiDAR MNS should be downloaded
     """
+    import processing
+
+    from processing.core.Processing import Processing
+    Processing.initialize()
+
+    # Add the QGIS plugin directory to the Python paths
+    HOME_PLUGIN_PATH = get_home_plugin_path(
+        qgis_version = int(Qgis.QGIS_VERSION.split('.')[0]),
+        profile_name=None)
+    sys.path.append(HOME_PLUGIN_PATH)
+
+    # Add the 'PointCloudFR' plugin to the processing
+    from point_cloud_fr.lidar_provider import LidarProcessingProvider
+    lidar_provider = LidarProcessingProvider()
+    QgsApplication.processingRegistry().addProvider(lidar_provider)
+    
+    
     study_area_name = study_area_path.split(os.sep)[-1].split(".")[0]
     lidar_root_path = get_lidar_dir(root_dir = destination, study_area = study_area_name)
     if download_mnt:
         final_dir = os.path.join(lidar_root_path, "MNT")
         if os.path.exists(final_dir):
-            print(f"No download - Directory '{final_dir}' already exists")
+            print(f"No MNT download - Directory '{final_dir}' already exists")
         else:
+            print(f"Downloading MNT LiDAR data")
             tmp_dir = processing.run("PointCloudfr:download", 
                            {'INPUT': study_area_path,'DATA_TYPE':0,
                             'OUTPUT_FOLDER': lidar_root_path,
@@ -76,8 +76,9 @@ def download_lidar(study_area_path, destination, download_points = True,
     if download_mns:
         final_dir = os.path.join(lidar_root_path, "MNS")
         if os.path.exists(final_dir):
-            print(f"No download - Directory '{final_dir}' already exists")
+            print(f"No MNS download - Directory '{final_dir}' already exists")
         else:
+            print(f"Downloading MNS LiDAR data")
             tmp_dir = processing.run("PointCloudfr:download", 
                            {'INPUT': study_area_path,'DATA_TYPE':1,
                             'OUTPUT_FOLDER': lidar_root_path,
@@ -89,8 +90,9 @@ def download_lidar(study_area_path, destination, download_points = True,
     if download_points:
         final_dir = os.path.join(lidar_root_path, "Points")
         if os.path.exists(final_dir):
-            print(f"No download - Directory '{final_dir}' already exists")
+            print(f"No LiDAR point download - Directory '{final_dir}' already exists")
         else:
+            print(f"Downloading Points LiDAR data")
             tmp_dir = processing.run("PointCloudfr:download", 
                            {'INPUT': study_area_path,'DATA_TYPE':3,
                             'OUTPUT_FOLDER': lidar_root_path,

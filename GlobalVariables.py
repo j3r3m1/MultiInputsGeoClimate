@@ -16,16 +16,17 @@ OCS_ROOT_PATH = "/home/bernardj/Data/Geo/LandCover/OCS_IGN"
 LIDAR_ROOT_PATH = "/home/bernardj/Data/Geo/LiDAR-HD"
 
 # Already set paths
+curdir = os.path.dirname(os.path.realpath(__file__))
 OCS_FOLDER_BASENAME = "OCS-GE_2-0__GPKG_LAMB93_D{0}_*"
 OCS_DATA_RELATIVE_PATH = os.path.join("OCS-GE","1_DONNEES_LIVRAISON_*",
                                       "OCSGE_2-0_GPKG_LAMB93_*", "OCCUPATION_SOL.gpkg")
 OCS_METADATA_RELATIVE_PATH = os.path.join("OCS-GE","3_SUPPLEMENTS_LIVRAISON_*", 
                                           "NomenclatureOCSGE.csv")
 OCS_COMBINATION_STATISTICS = os.path.abspath(
-    os.path.join(os.path.curdir, "Resources", "OCS_combination_stats.csv")
+    os.path.join(curdir, "Resources", "OCS_combination_stats.csv")
     )
 OCS_COMBINATION_CORRESPONDENCES = os.path.abspath(
-    os.path.join(os.path.curdir, "Resources", "OCS_GeoClimate_correspondences.csv")
+    os.path.join(curdir, "Resources", "OCS_GeoClimate_correspondences.csv")
     )
 TEMPORARY_DIRECTORY = tempfile.tempdir
 

@@ -74,7 +74,7 @@ def runGeoClimate(input_dir):
                 gdf_lay = gpd.read_file(dict_layers[lay])
                 gdf_lay[gdf_lay.intersects(geom)].to_file(layfilename.format(lay))
         
-        groovy_cmd = f"""groovy {os.path.abspath(os.path.join(os.curdir, "calculateUCP.groovy"))} 
+        groovy_cmd = f"""groovy {os.path.join(os.path.dirname(os.path.realpath(__file__)), "calculateUCP.groovy")} 
         {subgrid_dir} {grid_output_path}
         {TEMPORARY_DIRECTORY}"""
         

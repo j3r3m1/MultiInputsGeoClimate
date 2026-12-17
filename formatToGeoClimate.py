@@ -330,49 +330,56 @@ def lidarToGeoclimate(build_path, veg_path, study_area_name, study_area_path,
             
             print(f"Process tile 'tile_id' ({i+1}/{len(list_lidar_files)})")
             
+            # Define the output file paths
+            output_veg_path = os.path.join(lidar_output, f"vegetation_{tile_id}.fgb")
+            output_build_path = os.path.join(lidar_output, f"buildings_{tile_id}.fgb")
+            
+            # Define the output folder for LiDAR data
             lidar_path = f
             mnt_path = os.path.join(lidar_root_path, "MNT", f"{IGN_LIDAR_PREFIX}{tile_id}{IGN_MNT_SUFFIX}{IGN_MNT_EXT}")
             mns_path = os.path.join(lidar_root_path, "MNS", f"{IGN_LIDAR_PREFIX}{tile_id}{IGN_MNS_SUFFIX}{IGN_MNS_EXT}")
             
-            # Define the output folder for LiDAR data
-            # 2. PRE-PROCESS THE DATA
-            # Crop LIDAR
-            lidar_clip_path, mns_clip_path, mnt_clip_path, build_clip_path, study_area_clip_path,\
-                extent = \
-                    clipAllData(
-                        lidar_path = lidar_path,
-                        mns_path =  mns_path,
-                        mnt_path = mnt_path,
-                        build_path = build_path, 
-                        study_area_path = study_area_path,
-                        srid_mnt = srid_mnt
+            if ((not os.path.exists(output_veg_path)) or (not os.path.exists(output_build_path))):
+                # 2. PRE-PROCESS THE DATA
+                # Crop LIDAR
+                lidar_clip_path, mns_clip_path, mnt_clip_path, build_clip_path, study_area_clip_path,\
+                    extent = \
+                        clipAllData(
+                            lidar_path = lidar_path,
+                            mns_path =  mns_path,
+                            mnt_path = mnt_path,
+                            build_path = build_path, 
+                            study_area_path = study_area_path,
+                            srid_mnt = srid_mnt
+                            )
+                # Calculate height difference between the MNT and the MNS
+                surface_height_path = \
+                    elementHeigh(
+                        mns_path = mns_clip_path, 
+                        mnt_path = mnt_clip_path
                         )
-            # Calculate height difference between the MNT and the MNS
-            surface_height_path = \
-                elementHeigh(
-                    mns_path = mns_clip_path, 
-                    mnt_path = mnt_clip_path
-                    )
-            
-            if veg_calc:
-                # 3. CONVERT LIDAR DATA TO VEGETATION
-                veg_path = lidarToVegetation(
-                    lidar_path = lidar_clip_path,
-                    surface_height_path = surface_height_path,
-                    lid_veg_class_val = lid_veg_class_val,
-                    lid_build_class_val = lid_build_class_val, 
-                    extent = extent,
-                    output_folder = lidar_output,
-                    tile_id = tile_id)
-            
-            if build_calc:
-                # 4. CONVERT LIDAR DATA TO BUILDING HEIGHT
-                lidarToBuildings(
-                    surface_height_path = surface_height_path,
-                    build_path = build_clip_path,
-                    veg_path = veg_path,
-                    output_folder = lidar_output,
-                    tile_id = tile_id)
+                
+                if veg_calc:
+                    # 3. CONVERT LIDAR DATA TO VEGETATION
+                    if not os.path.exists(output_veg_path):
+                        lidarToVegetation(
+                            lidar_path = lidar_clip_path,
+                            surface_height_path = surface_height_path,
+                            lid_veg_class_val = lid_veg_class_val,
+                            lid_build_class_val = lid_build_class_val, 
+                            extent = extent,
+                            output_folder = lidar_output,
+                            out_veg_path = output_veg_path)
+                    veg_path = output_veg_path
+                
+                if (build_calc and not os.path.exists(output_build_path)):
+                    # 4. CONVERT LIDAR DATA TO BUILDING HEIGHT
+                    lidarToBuildings(
+                        surface_height_path = surface_height_path,
+                        build_path = build_clip_path,
+                        veg_path = veg_path,
+                        output_folder = lidar_output,
+                        out_build_path = output_build_path)
             
     # Gather buildings and vegetation in a single file
     if build_calc:
@@ -393,7 +400,7 @@ def lidarToGeoclimate(build_path, veg_path, study_area_name, study_area_path,
 
 
 def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
-                     tile_id):
+                     out_build_path):
     """Creates and saves in a GIS file the GeoClimate building layer from:
         - the LIDAR MNS-MNT difference
         - a building footprint geometry source with all attributes
@@ -425,7 +432,6 @@ def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
     surface_height_path = os.path.join(TEMPORARY_DIRECTORY, "surface_height.tif")
     build_buff_path = os.path.join(TEMPORARY_DIRECTORY, "build_buff.fgb")
     build_buff_noveg_path = os.path.join(TEMPORARY_DIRECTORY, "build_buff_noveg.fgb")
-    output_build_path = os.path.join(output_folder, f"buildings_{tile_id}.fgb")
     
    
     # Get the raster resolution
@@ -442,7 +448,9 @@ def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
     gdf_build_buff = gdf_build_clip.copy(deep = True)
     gdf_build_buff.geometry = gdf_build_buff.buffer(-raster_res, quad_segs = 1)
     not_empty_idx = gdf_build_buff.index.difference(gdf_build_buff[gdf_build_buff.is_empty].index)
-    gdf_build_buff.reindex(not_empty_idx).to_file(build_buff_path)
+    gdf_build_buff = gdf_build_buff.reindex(not_empty_idx)
+    gdf_build_buff.geometry = gdf_build_buff.make_valid()
+    gdf_build_buff.to_file(build_buff_path)
     
     # Remove building areas that are covered by high vegetation
     processing.run("native:multidifference", 
@@ -456,7 +464,7 @@ def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
                     'raster':surface_height_path,
                     'column_prefix':'height',
                     'method':[9,11],'percentile':90,
-                    'output':output_build_path,
+                    'output':out_build_path,
                     'GRASS_REGION_PARAMETER':None,
                     'GRASS_REGION_CELLSIZE_PARAMETER':0,
                     'GRASS_SNAP_TOLERANCE_PARAMETER':-1,
@@ -466,7 +474,7 @@ def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
                     'GRASS_VECTOR_EXPORT_NOCAT':False})
     
     # Join the minimum height to height_wall, maximum to height_roof and save file
-    gdf_output_build = gpd.read_file(output_build_path).set_index("ID_BUILD")
+    gdf_output_build = gpd.read_file(out_build_path).set_index("ID_BUILD")
     gdf_build_clip = gdf_build_clip.join(gdf_output_build[["height_first_quartile",
                                                            "height_third_quartile"]], 
                                          on = "ID_BUILD")
@@ -477,11 +485,11 @@ def lidarToBuildings(surface_height_path, build_path, veg_path, output_folder,
         gdf_build_clip.drop("HEIGHT_WALL", axis = 1, inplace = True)
     gdf_build_clip.rename({"height_first_quartile": "HEIGHT_WALL",
                            "height_third_quartile": "HEIGHT_ROOF"}, 
-                          axis = 1).to_file(output_build_path)
+                          axis = 1).to_file(out_build_path)
     
     
 def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
-                      lid_build_class_val, extent, output_folder, tile_id):
+                      lid_build_class_val, extent, output_folder, out_veg_path):
     """Creates and saves in GIS files the GeoClimate vegetation layer from:
         - the LIDAR points,
         - the LIDAR MNS,
@@ -503,8 +511,8 @@ def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
                 Extent of the MNS and MNT data for the study area
             output_folder: String
                 Location where to save the output (veg input GeoClimate file)
-            tile_id: String
-                Unique tile ID
+            out_veg_path: String
+                Path of the output vegetation path
             
     
 		Returns
@@ -521,7 +529,7 @@ def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
     veg_height = os.path.join(TEMPORARY_DIRECTORY, "veg_height.tif")
     polygon_veg = os.path.join(TEMPORARY_DIRECTORY, "polygon_veg.fgb")
     polygon_veg_height = os.path.join(TEMPORARY_DIRECTORY, "polygon_veg_height.fgb")
-    output_veg_path = os.path.join(output_folder, f"vegetation_{tile_id}.fgb")
+    unvalidated_veg = os.path.join(TEMPORARY_DIRECTORY, "unvalidated_veg.fgb")
     
     
     
@@ -567,10 +575,10 @@ def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
     
     # Classify the vegetation into three classes: low, medium and high veg
     input_layer_name = lidar_veg_pix.split(os.sep)[-1].split(".")[0]
-    classif_formulae = f"""if("{input_layer_name}@1"<{VEG_HEIGHT_CLASS["low"]},
-        0,if( "{input_layer_name}@1"<{VEG_HEIGHT_CLASS["medium"]}, 1,2))"""
+    classif_formulae = f"""if("{input_layer_name}@1"*"{surf_h_pix}@1"<{VEG_HEIGHT_CLASS["low"]},
+        0,if( "{input_layer_name}@1"*"{surf_h_pix}@1"<{VEG_HEIGHT_CLASS["medium"]}, 1,2))"""
     veg_classes = processing.run("native:rastercalc",
-                   {'LAYERS':[lidar_veg_pix],
+                   {'LAYERS':[lidar_veg_pix, surface_height_path],
                     'EXPRESSION':classif_formulae,
                     'EXTENT':None,'CELL_SIZE':None,
                     'CRS':None,'CREATION_OPTIONS':None,
@@ -600,16 +608,7 @@ def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
                     '-i':False,'-n':False,'-c':False,'-r':False,'output':lidar_veg_pix_all,
                     'GRASS_REGION_PARAMETER':None,'GRASS_REGION_CELLSIZE_PARAMETER':0,
                     'GRASS_RASTER_FORMAT_OPT':'','GRASS_RASTER_FORMAT_META':''})
-    # # Resample the DSM and DEM to have the same pixel location
-    # processing.run("grass:r.resamp.interp", 
-    #                {'input':mns_clip,'method':1,'output':mns_clip_loc,
-    #                 'GRASS_REGION_PARAMETER':filter_extent,
-    #                 'GRASS_REGION_CELLSIZE_PARAMETER':0,'GRASS_RASTER_FORMAT_OPT':'','GRASS_RASTER_FORMAT_META':''})
-    # processing.run("grass:r.resamp.interp",
-    #                {'input':mnt_clip,'method':1,'output':mnt_clip_loc,
-    #                 'GRASS_REGION_PARAMETER':filter_extent,
-    #                 'GRASS_REGION_CELLSIZE_PARAMETER':0,'GRASS_RASTER_FORMAT_OPT':'','GRASS_RASTER_FORMAT_META':''})
-    # Filter DSM pixels only for vegetation zones (set 0 for others)
+
     processing.run("native:rastercalc", 
                    {'LAYERS':[surface_height_path, lidar_veg_pix_all],
                     'EXPRESSION':f'if("{veg_pix}@1" = 1,"{surf_h_pix}@1",0)',
@@ -638,11 +637,13 @@ def lidarToVegetation(lidar_path, surface_height_path, lid_veg_class_val,
     gdf_veg.loc[high_veg_idx, "height_class"] = "high"
     gdf_veg.loc[low_veg_idx, "height_class"] = "low"
     gdf_veg.drop(["height_percentile_90", "cat"], axis = 1, inplace = True)
+    gdf_veg.to_file(unvalidated_veg)
     
+    # Make the vegetation geometries valid
+    processing.run("native:fixgeometries",
+                   {'INPUT':unvalidated_veg,
+                    'METHOD':1,'OUTPUT':out_veg_path})
     
-    gdf_veg.to_file(output_veg_path)
-    
-    return output_veg_path
     
 
 def getBuildingsExtent(build_path, srid_out, study_area_path):
